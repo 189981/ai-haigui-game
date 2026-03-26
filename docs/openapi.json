@@ -1,0 +1,121 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "AI 海龟汤游戏 API",
+    "description": "本地/部署用的 Express 后端：健康检查、AI 聊天（Kimi）。详见 GET /api/docs",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:3000",
+      "description": "本地开发（默认端口）"
+    }
+  ],
+  "paths": {
+    "/": {
+      "get": {
+        "summary": "服务提示",
+        "responses": {
+          "200": {
+            "description": "纯文本说明服务已启动"
+          }
+        }
+      }
+    },
+    "/api": {
+      "get": {
+        "summary": "API 索引",
+        "responses": {
+          "200": {
+            "description": "JSON：文档与 OpenAPI 链接"
+          }
+        }
+      }
+    },
+    "/api/docs": {
+      "get": {
+        "summary": "Markdown 接口文档",
+        "responses": {
+          "200": {
+            "description": "text/markdown"
+          }
+        }
+      }
+    },
+    "/api/openapi.json": {
+      "get": {
+        "summary": "OpenAPI 本文件",
+        "responses": {
+          "200": {
+            "description": "application/json"
+          }
+        }
+      }
+    },
+    "/api/test": {
+      "get": {
+        "summary": "连通性测试",
+        "responses": {
+          "200": {
+            "description": "success + message + timestamp"
+          }
+        }
+      }
+    },
+    "/api/chat": {
+      "post": {
+        "summary": "海龟汤 AI 问答",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["question"],
+                "properties": {
+                  "question": {
+                    "type": "string",
+                    "description": "玩家问题"
+                  },
+                  "story": {
+                    "type": "object",
+                    "description": "当前剧本（id/title/surface 等）",
+                    "additionalProperties": true
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": { "type": "boolean", "example": true },
+                    "answer": { "type": "string", "example": "是" }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数或 JSON 非法"
+          },
+          "500": {
+            "description": "配置或内部错误"
+          },
+          "502": {
+            "description": "上游无有效内容或网关错误"
+          },
+          "504": {
+            "description": "上游超时"
+          }
+        }
+      }
+    }
+  }
+}
