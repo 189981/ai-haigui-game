@@ -3,7 +3,7 @@ import type { TStory } from './types'
 export type Story = TStory
 
 // 使用相对路径，配合 Vite proxy 转发到后端，避免开发环境跨域
-const BACKEND_CHAT_URL = '/api/chat'
+const BACKEND_CHAT_URL = import.meta.env.VITE_AI_API_URL || '/api/chat'
 
 function normalizeAnswer(raw: string): string {
   const trimmed = raw.trim()
